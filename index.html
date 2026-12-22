@@ -412,6 +412,56 @@ body:has(.wr) .fab{display:none}
 .gate-sub{display:block;width:100%;margin-top:16px;color:var(--tx-3);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .gate-sub:hover{color:var(--accent-tx)}
 
+/* ── 글 / 웹툰 공간 ────────────────────────── */
+.space{display:flex;flex:none;gap:2px;padding:3px;border-radius:11px;background:var(--bg-soft);margin-right:8px}
+.gnb .space button,.space button{padding:5px 14px;border-radius:8px;font-size:14px;font-weight:700;color:var(--tx-3);white-space:nowrap}
+.gnb .space button:hover,.space button:hover{color:var(--tx);background:none}
+.gnb .space button.on,.space button.on{background:var(--surface);color:var(--accent-tx);box-shadow:0 1px 3px rgba(20,22,30,.14)}
+.cross{display:block;width:100%;text-align:left;margin:-2px 0 18px;padding:11px 14px;border-radius:11px;background:var(--accent-soft);color:var(--accent-tx);font-size:13.5px;font-weight:600}
+.wr-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;width:100%;text-align:left}
+.wr-row:last-child{border-bottom:0}
+.wr-row:hover .rank-tt,.wr-row.on .rank-tt{color:var(--accent-tx)}
+.wr-row .ava{width:30px;height:30px}
+.kd{display:inline-block;font-size:10.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:5px;border:1px solid var(--line);color:var(--tx-2);margin-left:5px;vertical-align:1px}
+.ep-th{width:104px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;flex:none;background:var(--bg-soft)}
+.ep-th img{width:100%;height:100%;object-fit:cover}
+/* 표지 그림이 칸을 꽉 채우게 */
+.sd-cover{align-self:flex-start}
+.sd-cover img,.hero-cover img,.thumb-prev img{width:100%;height:100%;object-fit:cover}
+/* 웹툰 뷰어 */
+.reader.is-toon .only-txt{display:none}
+.rd-body.toon{white-space:normal;margin:0 -24px;line-height:0}
+.reader.is-toon .rd-mt{margin-bottom:24px}
+.tc{position:relative;width:100%;background:var(--bg-soft)}
+.tc + .tc{margin-top:-1px}
+.tc.ok{background:none}
+.tc img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+.tc .retry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:1.5}
+/* 웹툰 올리기 */
+.cuts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:16px 0 26px}
+.cut{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:grab}
+.cut.drag{opacity:.4}
+.cut.over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.cut-im{position:relative;aspect-ratio:4/3;background:var(--bg-soft)}
+.cut-im img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cut-im i{position:absolute;left:7px;top:7px;min-width:22px;text-align:center;font-style:normal;font-size:11.5px;font-weight:800;background:rgba(0,0,0,.62);color:#fff;border-radius:6px;padding:2px 6px;line-height:1.5}
+.cut-nm{padding:8px 10px 0;font-size:12px;color:var(--tx-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cut-ac{display:flex;align-items:center;gap:2px;padding:5px 6px 7px}
+.cut-ac button{height:28px;min-width:28px;border-radius:7px;color:var(--tx-3);font-size:12.5px}
+.cut-ac button:hover:not(:disabled){background:var(--bg-soft);color:var(--tx)}
+.cut-ac button:disabled{opacity:.3;cursor:default}
+.cut-ac .rep{padding:0 8px;font-weight:700;margin-right:auto}
+.cut-ac .rep.on{color:var(--accent-tx);background:var(--accent-soft)}
+@media (max-width:640px){
+  .rd-body.toon{margin:0 -20px}
+  .ep-th{width:84px}
+  .cuts{grid-template-columns:repeat(2,1fr);gap:10px}
+  .space{margin-right:4px}
+  .wr-hd{flex-wrap:wrap}
+  .wr-hd .right{margin-left:0;width:100%}
+  .wr-hd .right select{flex:1;min-width:0;max-width:none!important}
+}
+
 /* ── misc ─────────────────────────────────── */
 .empty{text-align:center;padding:70px 20px;color:var(--tx-3)}
 .empty b{display:block;font-family:var(--font-disp);font-size:17px;color:var(--tx-2);margin-bottom:8px;font-weight:700}
@@ -541,15 +591,15 @@ body:has(.wr) .fab{display:none}
     </button>
   </div>
   <div class="rd-set" id="rdSet">
-    <div class="set-row">
+    <div class="set-row only-txt">
       <label>글자 크기 <span id="fsVal"></span></label>
       <input type="range" id="fsRange" min="14" max="26" step="1">
     </div>
-    <div class="set-row">
+    <div class="set-row only-txt">
       <label>줄 간격 <span id="lhVal"></span></label>
       <input type="range" id="lhRange" min="16" max="26" step="1">
     </div>
-    <div class="set-row">
+    <div class="set-row only-txt">
       <label>글꼴</label>
       <div class="seg" id="fontSeg">
         <button data-v="sans">고딕</button><button data-v="serif">명조</button>
@@ -619,6 +669,9 @@ body:has(.wr) .fab{display:none}
    0. 상수
    ══════════════════════════════════════════════════ */
 const DEFAULT_CATS = ['판타지','로맨스','무협','현대판타지','미스터리','SF','라이트노벨','일상/기타'];
+const DEFAULT_TOON_CATS = ['일상','개그','로맨스','판타지','액션','스릴러','드라마','기타'];
+const KIND = { novel:'글', toon:'웹툰' };
+const kindOf = s => (s && s.kind==='toon') ? 'toon' : 'novel';
 const DEFAULT_NAME = '사내문고';
 const GRADS = [
   ['#5b4bff','#b06bff'],['#ff6b6b','#ffa94d'],['#0ca678','#66d9a0'],
@@ -748,19 +801,54 @@ const Store = {
   },
   async delSeries(id){
     if(this.mode==='cloud'){
-      const eps = await this.db.collection('novel_series').doc(id).collection('episodes').get();
-      await Promise.all(eps.docs.map(d=>d.ref.delete()));
+      const eps = await this.getEpisodes(id);
+      for(const e of eps) await this.delPages(id, (e.pages||[]).map(p=>p.id));
+      await Promise.all(eps.map(e=>this._ep(id).doc(e.id).delete()));
       await this.db.collection('novel_series').doc(id).delete();
     }else{
-      const d=this._local(); delete d.series[id]; delete d.eps[id]; this._saveLocal(d); this._pushLocal();
+      const d=this._local();
+      for(const e of Object.values(d.eps[id]||{})) await this.delPages(id, (e.pages||[]).map(p=>p.id));
+      delete d.series[id]; delete d.eps[id]; this._saveLocal(d); this._pushLocal();
     }
+  },
+
+  /* --- 웹툰 그림 ---
+     그림 한 장이 문서 하나. 회차와 같은 곳에 두되 번호(no)가 없어서 회차 목록에는 잡히지 않는다 */
+  _ep(sid){ return this.db.collection('novel_series').doc(sid).collection('episodes'); },
+  _idb(mode, fn){
+    return new Promise((res,rej)=>{
+      const o=indexedDB.open('mg_pages',1);
+      o.onupgradeneeded=()=>o.result.createObjectStore('p');
+      o.onerror=()=>rej(o.error);
+      o.onsuccess=()=>{
+        const tx=o.result.transaction('p',mode), rq=fn(tx.objectStore('p'));
+        tx.oncomplete=()=>{ res(rq && rq.result); o.result.close(); };
+        tx.onerror=()=>rej(tx.error);
+      };
+    });
+  },
+  async putPage(sid, eid, p){
+    const id='pg_'+uid();
+    if(this.mode==='cloud') await this._ep(sid).doc(id).set({img:p.data, w:p.w, h:p.h, pageOf:eid,
+      authorEmail:(S.user? S.user.email : ''), createdAt:now()});
+    else await this._idb('readwrite', st=>st.put(p.data, id));
+    return id;
+  },
+  async getPage(sid, id){
+    if(this.mode==='cloud'){ const d=await this._ep(sid).doc(id).get(); if(!d.exists) throw new Error('no-page'); return d.data().img; }
+    const v=await this._idb('readonly', st=>st.get(id)); if(!v) throw new Error('no-page'); return v;
+  },
+  async delPages(sid, ids){
+    if(!ids.length) return;
+    if(this.mode==='cloud') await Promise.all(ids.map(i=>this._ep(sid).doc(i).delete()));
+    else await this._idb('readwrite', st=>{ ids.forEach(i=>st.delete(i)); });
   },
 
   /* --- 회차 --- */
   watchEpisodes(sid, cb){
     if(this.mode==='cloud'){
       if(this._epSubs[sid]) this._epSubs[sid]();
-      this._epSubs[sid] = this.db.collection('novel_series').doc(sid).collection('episodes')
+      this._epSubs[sid] = this.db.collection('novel_series').doc(sid).collection('episodes').orderBy('no')
         .onSnapshot(snap=> cb(snap.docs.map(d=>Object.assign({id:d.id}, d.data()))), e=>console.error(e));
     }else{
       this._epCb = this._epCb||{}; this._epCb[sid]=cb;
@@ -771,7 +859,7 @@ const Store = {
 
   async getEpisodes(sid){
     if(this.mode==='cloud'){
-      const snap = await this.db.collection('novel_series').doc(sid).collection('episodes').get();
+      const snap = await this._ep(sid).orderBy('no').get();
       return snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
     }
     return Object.values((this._local().eps[sid])||{});
@@ -792,6 +880,8 @@ const Store = {
     return id;
   },
   async delEpisode(sid, eid){
+    const old=(S.eps[sid]||[]).find(e=>e.id===eid);
+    if(old && old.pages) await this.delPages(sid, old.pages.map(p=>p.id));
     if(this.mode==='cloud') await this.db.collection('novel_series').doc(sid).collection('episodes').doc(eid).delete();
     else { const d=this._local(); if(d.eps[sid]) delete d.eps[sid][eid]; this._saveLocal(d); this._pushEps(sid); }
     await this.syncSeriesMeta(sid);
@@ -990,7 +1080,8 @@ const Store = {
 const S = {
   series:[], eps:{}, cat:'전체', sort:'update', q:'',
   hero:0, heroTimer:null, reader:null, batch:[], cmtOnly:false, uiOn:true,
-  cats: DEFAULT_CATS.slice(), siteName: DEFAULT_NAME,
+  cats: DEFAULT_CATS.slice(), toonCats: DEFAULT_TOON_CATS.slice(),
+  space:'novel', author:'', cuts:null, siteName: DEFAULT_NAME,
   user:null, authors:[], authReady:false,
   conn:{ok:false, err:null, lastSync:0}, readers:[], bans:[]
 };
@@ -1033,6 +1124,14 @@ const BADGES = {
   violet:['#5b4bff','#ffffff'], gold:['#e8a020','#ffffff'], green:['#0ca678','#ffffff'],
   blue:['#1c7ed6','#ffffff'], pink:['#d6336c','#ffffff'], gray:['#6b7280','#ffffff']
 };
+const catsOf = k => k==='toon' ? S.toonCats : S.cats;
+const homeHash = k => (k||S.space)==='toon' ? '#/toon' : '#/';
+const isHome = () => ['','#/','#/toon'].includes(location.hash);
+const inSpace = () => S.series.filter(s=>kindOf(s)===S.space);
+function setSpace(k){
+  if(S.space!==k){ S.space=k; S.cat='전체'; S.author=''; S.hero=0; }
+  renderGnb(); renderWriteBtn();
+}
 function isAdmin(){
   if(Store.mode!=='cloud') return true;
   const admin = String(window.ADMIN_EMAIL||'').trim().toLowerCase();
@@ -1048,11 +1147,26 @@ function canWrite(){
   if(Store.mode!=='cloud') return true;
   return isAdmin() || !!myRec();
 }
-/* 이 분류에 글을 쓸 수 있는가 (담당 분류가 비어 있으면 전체 허용) */
-function canWriteCat(cat){
+/* 작가 구분: 글 작가 / 웹툰 작가 / 둘 다. 예전에 등록한 작가는 글 작가로 본다 */
+function kindsOfAuthor(a){
+  if(Array.isArray(a.kinds) && a.kinds.length) return a.kinds;
+  return a.email===adminEmail() ? ['novel','toon'] : ['novel'];
+}
+/* 작가가 맡은 분류. 비어 있으면 그 공간 전체 */
+function authorCats(a,k){
+  if(k==='toon') return a.catsT||[];
+  return a.catsN || a.cats || [];
+}
+function myKinds(){
+  if(Store.mode!=='cloud' || isAdmin()) return ['novel','toon'];
+  const r=myRec(); return r? kindsOfAuthor(r) : [];
+}
+function canKind(k){ return myKinds().includes(k); }
+/* 이 분류에 올릴 수 있는가 (담당 분류가 비어 있으면 전체 허용) */
+function canWriteCat(cat,k){
   if(Store.mode!=='cloud' || isAdmin()) return true;
   const r=myRec(); if(!r) return false;
-  const list=r.cats||[];
+  const list=authorCats(r,k);
   return !list.length || list.includes(cat);
 }
 /* 이 작품을 고칠 수 있는가 */
@@ -1060,7 +1174,9 @@ function whyBlocked(s){
   if(Store.mode!=='cloud' || isAdmin() || !s) return '';
   const r=myRec();
   if(!r) return '작가로 등록되지 않은 계정입니다. 관리자에게 등록을 요청하세요.';
-  if(!canWriteCat(s.category)) return `'${s.category||'분류 없음'}' 게시판 담당이 아닙니다. 관리자에게 담당 게시판 추가를 요청하세요.`;
+  const k=kindOf(s);
+  if(!canKind(k)) return `${KIND[k]} 작가로 등록되지 않은 계정입니다. 관리자에게 ${KIND[k]} 작가 지정을 요청하세요.`;
+  if(!canWriteCat(s.category,k)) return `'${s.category||'분류 없음'}' 게시판 담당이 아닙니다. 관리자에게 담당 게시판 추가를 요청하세요.`;
   return `이 작품의 작가가 아닙니다. 관리자가 작품 수정에서 작가를 '${r.name||S.user.email}' 으로 바꿔 주면 쓸 수 있습니다.`;
 }
 function canEditSeries(s){
@@ -1068,13 +1184,14 @@ function canEditSeries(s){
   const r=myRec(); if(!r || !s) return false;
   const mine = (s.authorEmail && s.authorEmail===S.user.email)
             || (r.name && s.author===r.name);
-  return (mine || r.editOthers===true) && canWriteCat(s.category);
+  return (mine || r.editOthers===true) && canKind(kindOf(s)) && canWriteCat(s.category, kindOf(s));
 }
 /* 내가 쓸 수 있는 분류 목록 */
-function myCats(){
-  if(Store.mode!=='cloud' || isAdmin()) return S.cats.slice();
-  const r=myRec(); const list=(r&&r.cats)||[];
-  return list.length? S.cats.filter(c=>list.includes(c)) : S.cats.slice();
+function myCats(k){
+  const all=catsOf(k);
+  if(Store.mode!=='cloud' || isAdmin()) return all.slice();
+  const r=myRec(); const list=r? authorCats(r,k) : [];
+  return list.length? all.filter(c=>list.includes(c)) : all.slice();
 }
 /* 작가 뱃지 */
 function recOf(obj){
@@ -1144,16 +1261,31 @@ function cardHTML(s){
 /* ══════════════════════════════════════════════════
    5. 정렬·필터
    ══════════════════════════════════════════════════ */
-function filtered(){
-  let arr = S.series.slice();
-  if(S.cat!=='전체') arr = arr.filter(s=>(s.category||'미분류')===S.cat);
-  if(S.q){
-    const q=S.q.toLowerCase();
-    arr = arr.filter(s=> (s.title||'').toLowerCase().includes(q)
+function hitQ(s){
+  const q=S.q.toLowerCase();
+  return (s.title||'').toLowerCase().includes(q)
       || (s.author||'').toLowerCase().includes(q)
       || (s.summary||'').toLowerCase().includes(q)
-      || (s.tags||[]).join(' ').toLowerCase().includes(q));
-  }
+      || (s.tags||[]).join(' ').toLowerCase().includes(q);
+}
+function heroList(){
+  return inSpace().sort((a,b)=>(b.lastEpAt||b.updatedAt||0)-(a.lastEpAt||a.updatedAt||0)).slice(0,5);
+}
+/* 이 공간에 작품을 올린 작가들 */
+function spaceAuthors(){
+  const m={};
+  inSpace().forEach(s=>{
+    const k=s.author||'익명';
+    const a=m[k]=m[k]||{name:k, s, works:0, eps:0, at:0};
+    a.works++; a.eps+=s.epCount||0; a.at=Math.max(a.at, s.lastEpAt||0);
+  });
+  return Object.values(m).sort((a,b)=>b.at-a.at);
+}
+function filtered(){
+  let arr = inSpace();
+  if(S.author) arr = arr.filter(s=>(s.author||'익명')===S.author);
+  if(S.cat!=='전체') arr = arr.filter(s=>(s.category||'미분류')===S.cat);
+  if(S.q) arr = arr.filter(hitQ);
   const by = {
     update:(a,b)=>(b.lastEpAt||b.updatedAt||0)-(a.lastEpAt||a.updatedAt||0),
     views :(a,b)=>(b.views||0)-(a.views||0),
@@ -1164,7 +1296,7 @@ function filtered(){
   return arr.sort(by);
 }
 function popular(n){
-  return S.series.slice().sort((a,b)=>
+  return inSpace().sort((a,b)=>
     ((b.views||0)*3+(b.likes||0)*10+(b.epCount||0)*2) - ((a.views||0)*3+(a.likes||0)*10+(a.epCount||0)*2)
   ).slice(0,n||10);
 }
@@ -1174,30 +1306,38 @@ function popular(n){
    ══════════════════════════════════════════════════ */
 function viewHome(){
   const v=$('#view');
-  if(!S.series.length){
+  const toon = S.space==='toon', kn = KIND[S.space];
+  const other = toon?'novel':'toon';
+  const otherHit = S.q? S.series.filter(s=>kindOf(s)===other && hitQ(s)).length : 0;
+  const cross = otherHit? `<button class="cross" data-go="${homeHash(other)}">${KIND[other]}에서도 '${esc(S.q)}' 작품을 ${otherHit}편 찾았습니다. 보러 가기 ›</button>` : '';
+  if(!inSpace().length){
+    clearInterval(S.heroTimer);
     v.innerHTML = `<div class="wrap"><div class="empty">
-      <b>아직 올라온 작품이 없습니다</b>
-      ${canWrite()? '첫 편을 올려 연재를 시작해 보세요.' : '작가로 등록되면 여기에 글을 올릴 수 있습니다.'}
-      ${canWrite()? '<div style="margin-top:18px"><a class="btn btn-pri btn-lg" href="#/write">글쓰기</a></div>':''}
+      ${cross}
+      <b>아직 올라온 ${toon?'웹툰이':'글이'} 없습니다</b>
+      ${canKind(S.space)? '첫 편을 올려 연재를 시작해 보세요.' : `${kn} 작가로 등록되면 여기에 올릴 수 있습니다.`}
+      ${canKind(S.space)? `<div style="margin-top:18px"><a class="btn btn-pri btn-lg" href="#/write?k=${S.space}">${toon?'웹툰 올리기':'글쓰기'}</a></div>`:''}
     </div></div>`;
     return;
   }
-  const heroList = S.series.slice().sort((a,b)=>(b.lastEpAt||b.updatedAt||0)-(a.lastEpAt||a.updatedAt||0)).slice(0,5);
+  const heroes = heroList();
   const list = filtered();
-  const recent = Read.recent().map(id=>S.series.find(s=>s.id===id)).filter(Boolean).slice(0,5);
-  const week = S.series.slice().sort((a,b)=>(b.lastEpAt||0)-(a.lastEpAt||0)).slice(0,6);
+  const recent = Read.recent().map(id=>inSpace().find(s=>s.id===id)).filter(Boolean).slice(0,5);
+  const marks = Mark.all().filter(m=>kindOf(S.series.find(s=>s.id===m.sid))===S.space).slice(0,6);
+  const writers = spaceAuthors();
+  const week = inSpace().sort((a,b)=>(b.lastEpAt||0)-(a.lastEpAt||0)).slice(0,6);
 
   v.innerHTML = `<div class="wrap">
-    ${heroHTML(heroList)}
+    ${heroHTML(heroes)}
     <div class="cols">
       <div>
         <section class="sec">
           <div class="sec-hd"><h2>최근 업데이트</h2><span class="sub">새 회차가 올라온 작품</span></div>
           <div class="grid">${week.map(cardHTML).join('')}</div>
         </section>
-        <section class="sec">
+        <section class="sec" id="allSec">
           <div class="sec-hd">
-            <h2>전체 작품</h2><span class="sub">${nf(list.length)}편</span>
+            <h2>전체 ${kn}</h2><span class="sub">${nf(list.length)}편</span>
             <div class="right">
               <select class="mini" id="sortSel">
                 <option value="update">최신 업데이트순</option>
@@ -1209,20 +1349,30 @@ function viewHome(){
             </div>
           </div>
           <div class="chips" id="catChips">
-            ${['전체'].concat(S.cats).map(c=>`<button class="chip ${S.cat===c?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+            ${S.author? `<button class="chip on" id="authorOff">작가 ${esc(S.author)} ✕</button>`:''}
+            ${['전체'].concat(catsOf(S.space)).map(c=>`<button class="chip ${S.cat===c?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
           </div>
+          ${cross}
           ${list.length? `<div class="grid">${list.map(cardHTML).join('')}</div>`
             : `<div class="empty"><b>조건에 맞는 작품이 없습니다</b>다른 분류나 검색어를 사용해 보세요.</div>`}
         </section>
       </div>
       <aside class="side">
         <div class="panel">
-          <div class="panel-hd"><h3>인기 순위</h3><span class="live"><i class="dot"></i>실시간</span></div>
+          <div class="panel-hd"><h3>${kn} 인기 순위</h3><span class="live"><i class="dot"></i>실시간</span></div>
           ${popular(10).map((s,i)=>rankHTML(s,i)).join('')}
         </div>
-        ${Mark.all().length? `<div class="panel">
+        <div class="panel">
+          <div class="panel-hd"><h3>${kn} 작가</h3></div>
+          ${writers.slice(0,10).map(a=>{ const g=GRADS[hashN(a.name,GRADS.length)];
+            return `<button class="wr-row ${S.author===a.name?'on':''}" data-author="${esc(a.name)}">
+              <span class="ava" style="background:linear-gradient(140deg,${g[0]},${g[1]})">${esc(a.name.slice(0,1))}</span>
+              <span class="rank-body"><span class="rank-tt" style="display:block">${badgeHTML(a.s)}${esc(a.name)}</span>
+              <span class="rank-mt" style="display:block">작품 ${a.works}편 · 총 ${a.eps}화</span></span></button>`; }).join('')}
+        </div>
+        ${marks.length? `<div class="panel">
           <div class="panel-hd"><h3>내 책갈피</h3></div>
-          ${Mark.all().slice(0,6).map(m=>`
+          ${marks.map(m=>`
             <div class="mk-row" data-mk="${esc(m.sid)}|${esc(m.eid)}">
               <div class="pct">${Math.round((m.pos||0)*100)}%</div>
               <div class="bd">
@@ -1241,8 +1391,13 @@ function viewHome(){
   </div>`;
 
   const sel=$('#sortSel'); if(sel){ sel.value=S.sort; sel.onchange=()=>{ S.sort=sel.value; viewHome(); }; }
-  $$('#catChips .chip').forEach(b=> b.onclick=()=>{ S.cat=b.dataset.cat; viewHome(); });
-  startHero(heroList.length);
+  $$('#catChips [data-cat]').forEach(b=> b.onclick=()=>{ S.cat=b.dataset.cat; renderGnb(); viewHome(); });
+  if($('#authorOff')) $('#authorOff').onclick=()=>{ S.author=''; viewHome(); };
+  $$('.wr-row[data-author]').forEach(b=> b.onclick=()=>{
+    S.author = S.author===b.dataset.author? '' : b.dataset.author; S.cat='전체'; renderGnb(); viewHome();
+    const el=$('#allSec'); if(S.author && el) window.scrollTo({top:el.offsetTop-80, behavior:'smooth'});
+  });
+  startHero(heroes.length);
 }
 function rankHTML(s,i){
   return `<div class="rank-row" data-go="#/series/${s.id}">
@@ -1270,7 +1425,7 @@ function heroHTML(list){
         <div class="hero-sum">${esc(s.summary||'소개가 아직 없습니다.')}</div>
         <div class="hero-btns">
           <button class="btn btn-pri btn-lg" data-go="#/series/${s.id}">작품 보기</button>
-          <button class="btn btn-line btn-lg" data-first="${s.id}">첫 화 읽기</button>
+          <button class="btn btn-line btn-lg" data-first="${s.id}">${kindOf(s)==='toon'?'첫 화 보기':'첫 화 읽기'}</button>
         </div>
       </div>
     </div>
@@ -1281,11 +1436,10 @@ function startHero(n){
   clearInterval(S.heroTimer);
   if(n<2) return;
   S.heroTimer = setInterval(()=>{
-    if(location.hash!=='#/' && location.hash!=='') return;
+    if(!isHome()) return;
     S.hero=(S.hero+1)%n;
     const h=$('.hero'); if(!h) return;
-    const list = S.series.slice().sort((a,b)=>(b.lastEpAt||b.updatedAt||0)-(a.lastEpAt||a.updatedAt||0)).slice(0,5);
-    h.outerHTML = heroHTML(list);
+    h.outerHTML = heroHTML(heroList());
   }, 6000);
 }
 
@@ -1298,10 +1452,11 @@ function viewSeries(id){
   const v = $('#view');
   if(!s){ v.innerHTML=`<div class="wrap"><div class="empty"><b>작품을 찾을 수 없습니다</b><a class="btn btn-line" href="#/" style="margin-top:14px">홈으로</a></div></div>`; return; }
   Read.pushRecent(id);
+  setSpace(kindOf(s));
   const g = gradOf(s);
   const bg = s.cover? `background-image:url('${s.cover}')` : '';
   v.innerHTML = `<div class="wrap">
-    <div class="crumb"><button data-go="#/">홈</button><span>›</span><span>${esc(s.category||'미분류')}</span></div>
+    <div class="crumb"><button data-go="${homeHash()}">${KIND[kindOf(s)]}</button><span>›</span><span>${esc(s.category||'미분류')}</span></div>
     <div class="sd-top">
       <div class="hero-bg" style="${bg?bg:`background:linear-gradient(140deg,${g[0]},${g[1]})`}"></div>
       <div class="hero-veil"></div>
@@ -1346,7 +1501,7 @@ function viewSeries(id){
   if($('#sdCover')) $('#sdCover').onclick = ()=> openSeriesModal(s);
   if($('#btnDelS')) $('#btnDelS').onclick = async ()=>{
     if(!confirm(`'${s.title}' 작품과 모든 회차를 삭제합니다. 계속할까요?`)) return;
-    await Store.delSeries(id); toast('삭제했습니다'); location.hash='#/';
+    await Store.delSeries(id); toast('삭제했습니다'); location.hash=homeHash();
   };
   $('#epSort').onclick = ()=>{ epSortAsc=!epSortAsc; viewSeries(id); };
 
@@ -1364,25 +1519,28 @@ function viewSeries(id){
     goRead(id, target.id);
   };
 }
+function epSize(e){ return e.pages? nf(e.cuts||e.pages.length)+'컷' : nf(e.chars||(e.body||'').length)+'자'; }
 function renderEpList(sid){
   const box=$('#epList'); if(!box) return;
   let eps=(S.eps[sid]||[]).slice().sort((a,b)=>(a.no||0)-(b.no||0));
   if(!epSortAsc) eps.reverse();
   const readList = Read.list(sid);
+  const toon = kindOf(S.series.find(x=>x.id===sid))==='toon';
   const cnt=$('#epCnt'); if(cnt) cnt.textContent = eps.length;
   const sdEps=$('#sdEps'); if(sdEps) sdEps.textContent = eps.length;
   const sdCmt=$('#sdCmt'); if(sdCmt) sdCmt.textContent = nf(eps.reduce((a,e)=>a+(e.cmtCount||0),0));
   if(!eps.length){
-    box.innerHTML = `<div class="empty"><b>아직 회차가 없습니다</b>텍스트 파일을 올리거나 직접 작성해 첫 회차를 등록해 보세요.
+    box.innerHTML = `<div class="empty"><b>아직 회차가 없습니다</b>${toon?'그림 파일을 올려 첫 회차를 등록해 보세요.':'텍스트 파일을 올리거나 직접 작성해 첫 회차를 등록해 보세요.'}
       <div style="margin-top:16px"><a class="btn btn-pri" href="#/write?s=${sid}">회차 등록</a></div></div>`;
     return;
   }
   box.innerHTML = eps.map(e=>`
     <div class="ep-row" data-ep="${e.id}">
       <div class="ep-no">${e.no||'-'}화</div>
+      ${toon? `<div class="ep-th">${e.thumb?`<img src="${e.thumb}" alt="">`:''}</div>`:''}
       <div class="ep-body">
         <div class="ep-tt">${esc(e.title||'제목 없음')}${readList.includes(e.id)?'<span class="ep-read">읽음</span>':''}</div>
-        <div class="ep-mt">${badgeHTML(e)}${esc(e.author||'익명')} · ${ago(e.createdAt)} · ${nf(e.chars||(e.body||'').length)}자 · 조회 ${nf(e.views)}</div>
+        <div class="ep-mt">${badgeHTML(e)}${esc(e.author||'익명')} · ${ago(e.createdAt)} · ${epSize(e)} · 조회 ${nf(e.views)}</div>
       </div>
       <button class="ep-cmt" data-cmt="${e.id}" title="댓글만 보기">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-5.5A8 8 0 1 1 21 12z"/></svg>
@@ -1443,8 +1601,9 @@ async function openReader(sid, eid){
   $('#rdWrap').innerHTML = `
     <div class="rd-ep-no">${esc(s.title||'')} · ${e.no||''}화</div>
     <h1 class="rd-tt">${esc(e.title||'제목 없음')}</h1>
-    <div class="rd-mt">${badgeHTML(e)}${esc(e.author||'익명')} · ${ago(e.createdAt)} · ${nf(e.chars||(e.body||'').length)}자</div>
-    <div class="rd-body" id="rdBody">${esc(e.body||'')}</div>
+    <div class="rd-mt">${badgeHTML(e)}${esc(e.author||'익명')} · ${ago(e.createdAt)} · ${epSize(e)}</div>
+    ${e.pages? `<div class="rd-body toon" id="rdBody">${e.pages.map(p=>`<div class="tc" data-pg="${esc(p.id)}" style="aspect-ratio:${+p.w}/${+p.h}"></div>`).join('')}</div>`
+      : `<div class="rd-body" id="rdBody">${esc(e.body||'')}</div>`}
     ${e.note? `<section class="note">
       <div class="note-hd">${badgeHTML(e)}<b>${esc(e.author||'작가')}</b>의 말</div>
       <div class="note-bd">${esc(e.note)}</div>
@@ -1461,11 +1620,14 @@ async function openReader(sid, eid){
       <div id="cmtList"><div class="hint">불러오는 중…</div></div>
     </section>`;
   apply();
+  $('#reader').classList.toggle('is-toon', !!e.pages);
   $('#reader').classList.add('on');
+  syncEditBtn();
   $('#rdProg').style.display='block';
   document.body.style.overflow='hidden';
   const saved = Mark.pos(sid, eid);
   $('#reader').scrollTop = 0;
+  loadCuts(sid);
   if(saved>0.02){
     setTimeout(()=>{
       const el=$('#reader');
@@ -1494,8 +1656,34 @@ async function openReader(sid, eid){
     toggleUI();
   };
 }
+/* 웹툰 그림은 화면에 가까워질 때 한 장씩 불러온다 */
+let cutObs=null;
+function loadCuts(sid){
+  if(cutObs){ cutObs.disconnect(); cutObs=null; }
+  const list=$$('#rdBody .tc'); if(!list.length) return;
+  const load = async el=>{
+    el.innerHTML='';
+    try{
+      const src=await Store.getPage(sid, el.dataset.pg);
+      const im=new Image(); im.alt=''; im.src=src; el.appendChild(im); el.classList.add('ok');
+    }catch(err){
+      console.error(err);
+      el.innerHTML='<button class="btn btn-line retry">그림 다시 불러오기</button>';
+      el.firstChild.onclick=ev=>{ ev.stopPropagation(); load(el); };
+    }
+  };
+  cutObs=new IntersectionObserver(ents=>ents.forEach(x=>{
+    if(x.isIntersecting){ cutObs.unobserve(x.target); load(x.target); }
+  }), {root:$('#reader'), rootMargin:'2000px 0px'});
+  list.forEach(el=>cutObs.observe(el));
+}
+function syncEditBtn(){
+  const ok = S.reader? canEditSeries(S.series.find(x=>x.id===S.reader.sid)) : canWrite();
+  $('#rdEditBtn').style.display = ok? '' : 'none';
+}
 function hideReader(){
   if(!S.reader) return;
+  if(cutObs){ cutObs.disconnect(); cutObs=null; }
   Store.stopComments();
   $('#reader').classList.remove('on');
   $('#rdSet').classList.remove('on');
@@ -1611,34 +1799,39 @@ function toggleMark(){
   S.uiOn = true; applyUI();
   if(S.view_cmtOnly) setTimeout(()=>{ const c=$('.cmt'); if(c) c.scrollIntoView({block:'start'}); }, 80);
   toast(on? '책갈피를 꽂았습니다' : '책갈피를 뺐습니다');
-  if(location.hash==='#/'||location.hash==='') viewHome();
+  if(isHome()) viewHome();
 }
 
 /* ══════════════════════════════════════════════════
    9. 시리즈 만들기·수정 모달
    ══════════════════════════════════════════════════ */
 let tmpCover=null, tmpGrad=0;
-function openSeriesModal(s){
+function openSeriesModal(s, kind){
   const edit=!!s; s=s||{};
+  let k = edit? kindOf(s) : (canKind(kind||S.space)? (kind||S.space) : myKinds()[0]);
+  const owners = ()=> S.authors.filter(a=>kindsOfAuthor(a).includes(k) || a.email===s.authorEmail);
+  const ownerOpts = ()=> `<option value="">${esc(S.user? S.user.email : '나')} (관리자)</option>`
+    + owners().map(a=>`<option value="${esc(a.email)}" ${s.authorEmail===a.email?'selected':''}>${esc(a.name||a.email)} · ${esc(a.email)}</option>`).join('');
   tmpCover = s.cover||null;
   tmpGrad  = (typeof s.grad==='number')? s.grad : hashN(s.title||uid(), GRADS.length);
   $('#modal').innerHTML = `
-    <div class="modal-hd"><h3>${edit?'작품 정보 수정':'새 작품 만들기'}</h3>
+    <div class="modal-hd"><h3 id="mHead">${edit? KIND[k]+' 작품 정보 수정':'새 '+KIND[k]+' 작품 만들기'}</h3>
       <button class="icobtn" style="margin-left:auto" data-close>✕</button></div>
     <div class="modal-bd">
+      ${(!edit && myKinds().length>1)? `<div class="f"><label>어디에 올릴 작품인가요?</label>
+        <div class="seg" id="mKind">${Object.keys(KIND).map(x=>`<button data-k="${x}" class="${x===k?'on':''}">${KIND[x]}</button>`).join('')}</div></div>`:''}
       <div class="f"><label>작품 제목</label>
         <input class="inp" id="mTitle" value="${esc(s.title||'')}" placeholder="예: 사무실의 마왕"></div>
       ${(isAdmin() && Store.mode==='cloud' && S.authors.length)? `
       <div class="f"><label>작가 계정 <span class="opt">(이 작품을 관리할 사람)</span></label>
         <select class="inp" id="mOwner">
-          <option value="">${esc(S.user? S.user.email : '나')} (관리자)</option>
-          ${S.authors.map(a=>`<option value="${esc(a.email)}" ${s.authorEmail===a.email?'selected':''}>${esc(a.name||a.email)} · ${esc(a.email)}</option>`).join('')}
+          ${ownerOpts()}
         </select>
-        <div class="hint">여기서 고른 사람이 이 작품에 회차를 올리고 고칠 수 있습니다.</div>
+        <div class="hint">여기서 고른 사람이 이 작품에 회차를 올리고 고칠 수 있습니다. 이 공간의 작가로 지정된 사람만 보입니다.</div>
       </div>`:''}
       <div class="f2">
         <div class="f"><label>작가명</label><input class="inp" id="mAuthor" value="${esc(s.author||Me.name||'')}" placeholder="이름"></div>
-        <div class="f"><label>분류</label><select class="inp" id="mCat">${catOptions(s.category)}</select></div>
+        <div class="f"><label>분류</label><select class="inp" id="mCat">${catOptions(s.category, k)}</select></div>
       </div>
       <div class="f"><label>소개 <span class="opt">(선택)</span></label>
         <textarea class="inp" id="mSum" placeholder="어떤 이야기인지 짧게 소개해 주세요">${esc(s.summary||'')}</textarea></div>
@@ -1665,6 +1858,12 @@ function openSeriesModal(s){
   const prev=()=>{ $('#mPrev').innerHTML = coverHTML({cover:tmpCover, title:$('#mTitle').value||'제목', author:$('#mAuthor').value, grad:tmpGrad}); };
   prev();
   $('#mTitle').oninput = prev;
+  $$('#mKind button').forEach(b=> b.onclick=()=>{
+    k=b.dataset.k; $$('#mKind button').forEach(x=>x.classList.toggle('on',x===b));
+    $('#mHead').textContent='새 '+KIND[k]+' 작품 만들기';
+    $('#mCat').innerHTML=catOptions('', k);
+    if($('#mOwner')) $('#mOwner').innerHTML=ownerOpts();
+  });
   if($('#mOwner')) $('#mOwner').onchange = e=>{
     const a=S.authors.find(x=>x.email===e.target.value);
     if(a && a.name) { $('#mAuthor').value=a.name; prev(); }
@@ -1682,7 +1881,7 @@ function openSeriesModal(s){
     const author=$('#mAuthor').value.trim()||'익명';
     if(!Me.name) { Me.name=author; renderWho(); }
     const obj = {
-      id: s.id, title, author,
+      id: s.id, title, author, kind: k,
       category: $('#mCat').value,
       summary: $('#mSum').value.trim(),
       tags: $('#mTags').value.split(',').map(t=>t.trim()).filter(Boolean),
@@ -1692,26 +1891,31 @@ function openSeriesModal(s){
       views: s.views||0, likes: s.likes||0, epCount: s.epCount||0
     };
     const id = await Store.saveSeries(obj);
-    closeModal(); toast(edit?'수정했습니다':'작품을 만들었습니다');
-    if(!edit) location.hash = '#/write?s='+id;
+    closeModal(edit? null : '#/write?s='+id); toast(edit?'수정했습니다':'작품을 만들었습니다');
   };
 }
-function catOptions(cur){
-  const list = myCats();
+function catOptions(cur, k){
+  const list = myCats(k);
   if(cur && !list.includes(cur)) list.unshift(cur);
   return list.map(c=>`<option ${cur===c?'selected':''}>${esc(c)}</option>`).join('');
 }
 
-/* 사이트 이름·분류 메뉴 편집 */
+/* 사이트 이름·분류 메뉴 편집 (글 / 웹툰 따로) */
 function openConfigModal(){
   let name = S.siteName;
-  const rows = () => S.cats.map((c,i)=>`
-    <div class="cat-row">
-      <input class="inp" data-ci="${i}" value="${esc(c)}">
-      <button data-up="${i}" title="위로">↑</button>
-      <button data-down="${i}" title="아래로">↓</button>
-      <button data-rm="${i}" title="삭제">✕</button>
-    </div>`).join('');
+  // was = 처음 이름. 이름을 바꾸면 그 분류의 작품도 함께 옮긴다
+  const L = { novel:S.cats.map(c=>({was:c,v:c})), toon:S.toonCats.map(c=>({was:c,v:c})) };
+  const sec = k => `
+      <div class="f"><label>${KIND[k]} 분류</label>
+        ${L[k].map((c,i)=>`
+        <div class="cat-row">
+          <input class="inp" data-k="${k}" data-ci="${i}" value="${esc(c.v)}">
+          <button data-k="${k}" data-mv="-1" data-i="${i}" title="위로">↑</button>
+          <button data-k="${k}" data-mv="1" data-i="${i}" title="아래로">↓</button>
+          <button data-k="${k}" data-rm="1" data-i="${i}" title="삭제">✕</button>
+        </div>`).join('')}
+        <button class="btn btn-soft" data-k="${k}" data-add="1" style="margin-top:4px">＋ ${KIND[k]} 분류 추가</button>
+      </div>`;
   const draw = ()=>{
     $('#modal').innerHTML = `
     <div class="modal-hd"><h3>사이트 설정</h3>
@@ -1719,35 +1923,45 @@ function openConfigModal(){
     <div class="modal-bd">
       <div class="f"><label>사이트 이름</label>
         <input class="inp" id="cName" value="${esc(name)}" placeholder="사내문고"></div>
-      <div class="f"><label>상단 메뉴(분류)</label>
-        <div id="catRows">${rows()}</div>
-        <button class="btn btn-soft" id="cAdd" style="margin-top:4px">＋ 분류 추가</button>
-        <div class="hint">이름을 바꾸면 그 분류에 속한 작품들도 함께 옮겨집니다. 분류를 지워도 작품은 지워지지 않고 '전체'에서 계속 보입니다.</div>
-      </div>
+      ${sec('novel')}${sec('toon')}
+      <div class="hint">이름을 바꾸면 그 분류에 속한 작품들도 함께 옮겨집니다. 분류를 지워도 작품은 지워지지 않고 '전체'에서 계속 보입니다.</div>
     </div>
     <div class="modal-ft">
       <button class="btn btn-line" data-close>취소</button>
       <button class="btn btn-pri" id="cSave">저장</button>
     </div>`;
-    const read = ()=> $$('#catRows input').map(i=>i.value);
     $('#cName').oninput = e=>{ name = e.target.value; };
-    $('#cAdd').onclick = ()=>{ S.cats = read().concat('새 분류'); draw(); };
-    $$('#catRows [data-rm]').forEach(b=> b.onclick=()=>{ const a=read(); a.splice(+b.dataset.rm,1); S.cats=a; draw(); });
-    $$('#catRows [data-up]').forEach(b=> b.onclick=()=>{ const a=read(); const i=+b.dataset.up; if(i>0){ [a[i-1],a[i]]=[a[i],a[i-1]]; } S.cats=a; draw(); });
-    $$('#catRows [data-down]').forEach(b=> b.onclick=()=>{ const a=read(); const i=+b.dataset.down; if(i<a.length-1){ [a[i+1],a[i]]=[a[i],a[i+1]]; } S.cats=a; draw(); });
+    $$('#modal [data-ci]').forEach(x=> x.oninput=()=>{ L[x.dataset.k][+x.dataset.ci].v = x.value; });
+    $$('#modal [data-add]').forEach(b=> b.onclick=()=>{ L[b.dataset.k].push({was:null,v:'새 분류'}); draw(); });
+    $$('#modal [data-rm]').forEach(b=> b.onclick=()=>{ L[b.dataset.k].splice(+b.dataset.i,1); draw(); });
+    $$('#modal [data-mv]').forEach(b=> b.onclick=()=>{
+      const a=L[b.dataset.k], i=+b.dataset.i, j=i+(+b.dataset.mv);
+      if(j<0||j>=a.length) return; [a[i],a[j]]=[a[j],a[i]]; draw();
+    });
     $('#cSave').onclick = async ()=>{
-      const before = S.cats.slice();
-      const after = read().map(x=>x.trim()).filter(Boolean);
-      if(!after.length){ toast('분류를 하나 이상 남겨 주세요'); return; }
-      const renames = [];
-      before.forEach((b,i)=>{ const a=after[i]; if(a && a!==b) renames.push([b,a]); });
-      S.cats = after;
-      S.siteName = ($('#cName').value||name).trim()||DEFAULT_NAME;
-      await Store.saveConfig({cats:after, siteName:S.siteName});
-      for(const [from,to] of renames){
-        const hit = S.series.filter(x=>x.category===from);
-        for(const x of hit) await Store.saveSeries({id:x.id, category:to});
+      const out={};
+      for(const k of ['novel','toon']){
+        out[k]=L[k].map(c=>c.v.trim()).filter(Boolean);
+        if(!out[k].length){ toast(KIND[k]+' 분류를 하나 이상 남겨 주세요'); return; }
       }
+      try{
+        const siteName = name.trim()||DEFAULT_NAME;
+        await Store.saveConfig({cats:out.novel, toonCats:out.toon, siteName});
+        const moves=[];
+        for(const k of ['novel','toon']) for(const c of L[k]){
+          const to=c.v.trim();
+          if(c.was && to && to!==c.was) S.series.filter(x=>kindOf(x)===k && x.category===c.was).forEach(x=>moves.push([x.id,to]));
+        }
+        for(const [id,to] of moves) await Store.saveSeries({id, category:to});
+        // 작가의 담당 분류 이름도 같이 바꾼다
+        const ren = (l,k)=> l.map(x=>{ const h=L[k].find(c=>c.was===x); return h? h.v.trim()||x : x; });
+        for(const w of (Store.mode==='cloud'? S.authors : [])){
+          const n0=authorCats(w,'novel'), t0=authorCats(w,'toon'), n1=ren(n0,'novel'), t1=ren(t0,'toon');
+          if(String(n0)!==String(n1) || String(t0)!==String(t1))
+            await Store.addAuthor(w.email, {catsN:n1, catsT:t1, cats:Array.from(new Set((w.cats||[]).concat(n1,t1)))});
+        }
+        S.cats=out.novel; S.toonCats=out.toon; S.siteName=siteName; S.cat='전체';
+      }catch(e){ permErr(e); return; }
       applyConfig(); closeModal(); toast('설정을 저장했습니다');
       route();
     };
@@ -1758,7 +1972,7 @@ function openConfigModal(){
 function applyPerm(){
   const on = canWrite();
   $$('.hdr-act .btn-pri, .fab').forEach(el=> el.style.display = on? '' : 'none');
-  $('#rdEditBtn').style.display = on? '' : 'none';
+  syncEditBtn(); renderWriteBtn();
   renderWho(); renderGnb(); renderConn();
 }
 function applyConfig(){
@@ -2002,19 +2216,30 @@ function openReadersModal(){
 
 function openAuthorsModal(){
   let open = null;   // 펼쳐 놓은 작가 이메일
+  let tab = 'all', addKinds = [S.space];
+  const kindChips = (id,on)=> `<div class="chips" id="${id}" style="margin-bottom:0">${Object.keys(KIND).map(k=>
+    `<button class="chip ${on.includes(k)?'on':''}" data-kd="${k}">${KIND[k]} 작가</button>`).join('')}</div>`;
   const draw = ()=>{
-    const rows = S.authors.map(x=>{
-      const cats = x.cats||[];
+    const inTab = t => S.authors.filter(x=> t==='all' || kindsOfAuthor(x).includes(t));
+    const rows = inTab(tab).map(x=>{
+      const kinds = kindsOfAuthor(x);
+      const scope = kinds.map(k=>`${KIND[k]}: ${authorCats(x,k).length? authorCats(x,k).join(', ') : '전체 분류'}`).join('  /  ');
+      const catBox = k => `<div class="f" data-catbox="${k}" ${kinds.includes(k)?'':'hidden'}><label>${KIND[k]}을 올릴 수 있는 분류 <span class="opt">(아무것도 안 고르면 전체)</span></label>
+            <div class="chips" style="margin-bottom:0">
+              ${catsOf(k).map(c=>`<button class="chip ${authorCats(x,k).includes(c)?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+            </div>
+          </div>`;
       const c = BADGES[x.badgeColor||'violet']||BADGES.violet;
       const isOpen = open===x.email;
       return `<div class="au ${isOpen?'open':''}">
         <div class="au-hd" data-open="${esc(x.email)}">
-          <div class="au-nm">${badgeChip(x.badgeIcon, x.badge, x.badgeColor, true)}${esc(x.name||x.email.split('@')[0])}</div>
+          <div class="au-nm">${badgeChip(x.badgeIcon, x.badge, x.badgeColor, true)}${esc(x.name||x.email.split('@')[0])}${kinds.map(k=>`<span class="kd">${KIND[k]}</span>`).join('')}</div>
           <div class="au-em">${esc(x.email)}${x.email===adminEmail()? ' · 관리자':''}</div>
-          <div class="au-sc">${cats.length? esc(cats.join(', ')) : '전체 분류'}${x.editOthers? ' · 남의 글 수정' : ''}</div>
+          <div class="au-sc">${esc(scope)}${x.editOthers? ' · 남의 작품 수정' : ''}</div>
           <span class="au-ar">${isOpen?'▴':'▾'}</span>
         </div>
         ${isOpen? `<div class="au-bd">
+          <div class="f" style="margin-top:10px"><label>작가 구분 <span class="opt">(둘 다 고를 수 있습니다)</span></label>${kindChips('eKinds',kinds)}</div>
           <div class="f2">
             <div class="f"><label>표시 이름</label><input class="inp" id="eName" value="${esc(x.name||'')}" placeholder="필명"></div>
             <div class="f"><label>뱃지 문구 <span class="opt">(비우면 없음)</span></label><input class="inp" id="eBadge" value="${esc(x.badge||'')}" placeholder="공식작가" maxlength="6"></div>
@@ -2025,13 +2250,9 @@ function openAuthorsModal(){
           <div class="f"><label>뱃지 아이콘</label>
             <div class="icon-pal" id="eIcon">${BADGE_ICONS.map(ic=>`<button data-i="${ic}" class="${(x.badgeIcon||'')===ic?'on':''}">${ic||'없음'}</button>`).join('')}</div>
           </div>
-          <div class="f"><label>글을 쓸 수 있는 게시판 <span class="opt">(아무것도 안 고르면 전체)</span></label>
-            <div class="chips" id="eCats" style="margin-bottom:0">
-              ${S.cats.map(c=>`<button class="chip ${cats.includes(c)?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
-            </div>
-          </div>
+          ${catBox('novel')}${catBox('toon')}
           <label class="chk"><input type="checkbox" id="eEdit" ${x.editOthers?'checked':''}>
-            <span>다른 사람 글도 수정·삭제할 수 있게 하기</span></label>
+            <span>다른 사람 작품도 수정·삭제할 수 있게 하기</span></label>
           <div style="display:flex;gap:8px;margin-top:14px">
             <button class="btn btn-pri" data-save="${esc(x.email)}">저장</button>
             <button class="btn btn-danger" data-rma="${esc(x.email)}">작가에서 빼기</button>
@@ -2049,21 +2270,28 @@ function openAuthorsModal(){
           <input class="inp" id="nEmail" placeholder="계정 이메일" autocomplete="off">
           <input class="inp" id="nName" placeholder="필명 (선택)" autocomplete="off">
         </div>
+        <div style="margin-bottom:10px">${kindChips('nKinds',addKinds)}</div>
         <button class="btn btn-pri" id="nAdd">추가</button>
         <div class="hint">Firebase 콘솔 <b>Authentication → 사용자</b>에서 계정을 만든 뒤, 같은 이메일을 여기에 추가하세요. 추가한 다음 이름을 눌러 뱃지와 게시판 권한을 정합니다.</div>
       </div>
-      <div class="f"><label>등록된 작가 ${S.authors.length}명</label>
-        ${S.authors.length? rows : '<div class="hint">아직 없습니다. 관리자 계정은 등록 없이도 모든 글을 쓸 수 있습니다.</div>'}
+      <div class="f"><label>등록된 작가</label>
+        <div class="seg" id="auTab" style="margin-bottom:10px">${[['all','전체'],['novel','글 작가'],['toon','웹툰 작가']].map(([k,n])=>
+          `<button data-t="${k}" class="${tab===k?'on':''}">${n} ${inTab(k).length}</button>`).join('')}</div>
+        ${S.authors.length? (rows || `<div class="hint">아직 ${KIND[tab]} 작가가 없습니다.</div>`) : '<div class="hint">아직 없습니다. 관리자 계정은 등록 없이도 모든 글을 쓸 수 있습니다.</div>'}
       </div>
     </div>
     <div class="modal-ft"><button class="btn btn-line" data-close>닫기</button></div>`;
 
+    $$('#auTab button').forEach(b=> b.onclick=()=>{ tab=b.dataset.t; open=null; draw(); });
+    $$('#nKinds .chip').forEach(b=> b.onclick=()=>{ b.classList.toggle('on'); addKinds=$$('#nKinds .on').map(x=>x.dataset.kd); });
+    $$('#eKinds .chip').forEach(b=> b.onclick=()=>{ b.classList.toggle('on'); $('#modal [data-catbox="'+b.dataset.kd+'"]').hidden=!b.classList.contains('on'); });
     $('#nAdd').onclick = async ()=>{
       const em=$('#nEmail').value.trim();
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ toast('이메일 형식을 확인해 주세요'); return; }
+      if(!addKinds.length){ toast('글 작가인지 웹툰 작가인지 골라 주세요'); return; }
       try{
-        await Store.addAuthor(em, {name:$('#nName').value.trim(), badge:'', badgeColor:'violet', badgeIcon:'', cats:[], editOthers:false});
-        open = em.toLowerCase(); toast('작가를 추가했습니다');
+        await Store.addAuthor(em, {name:$('#nName').value.trim(), badge:'', badgeColor:'violet', badgeIcon:'', kinds:addKinds.slice(), cats:[], catsN:[], catsT:[], editOthers:false});
+        tab='all'; open = em.toLowerCase(); toast('작가를 추가했습니다');
       }catch(e){ permErr(e); }
     };
     $$('#modal [data-open]').forEach(el=> el.onclick=()=>{
@@ -2072,20 +2300,26 @@ function openAuthorsModal(){
     $$('#modal [data-c]').forEach(btn=> btn.onclick=()=>{
       $$('#eColor button').forEach(x=>x.classList.toggle('on', x===btn));
     });
-    $$('#eCats .chip').forEach(btn=> btn.onclick=()=> btn.classList.toggle('on'));
+    $$('#modal [data-catbox] .chip').forEach(btn=> btn.onclick=()=> btn.classList.toggle('on'));
     $$('#eIcon button').forEach(btn=> btn.onclick=()=>{
       $$('#eIcon button').forEach(x=>x.classList.toggle('on', x===btn));
     });
     $$('#modal [data-save]').forEach(btn=> btn.onclick=async ()=>{
       const color = ($('#eColor .on')||{}).dataset ? $('#eColor .on').dataset.c : 'violet';
-      const cats = $$('#eCats .chip.on').map(x=>x.dataset.cat);
+      const kinds = $$('#eKinds .on').map(x=>x.dataset.kd);
+      if(!kinds.length){ toast('글 작가인지 웹툰 작가인지 골라 주세요'); return; }
+      const pick = k => kinds.includes(k)? $$('#modal [data-catbox="'+k+'"] .chip.on').map(x=>x.dataset.cat) : [];
+      const catsN = pick('novel'), catsT = pick('toon');
+      // cats 는 두 공간을 합친 목록 (서버 권한 규칙이 이 칸을 볼 수 있어 함께 남긴다)
+      const cats = kinds.some(k=>!pick(k).length) && !(catsN.length||catsT.length) ? []
+        : Array.from(new Set([].concat(...kinds.map(k=> pick(k).length? pick(k) : catsOf(k)))));
       try{
         await Store.addAuthor(btn.dataset.save, {
           name: $('#eName').value.trim(),
           badge: $('#eBadge').value.trim(),
           badgeColor: color,
           badgeIcon: ($('#eIcon .on')? $('#eIcon .on').dataset.i : ''),
-          cats, editOthers: $('#eEdit').checked
+          kinds, cats, catsN, catsT, editOthers: $('#eEdit').checked
         });
         toast('저장했습니다'); open=null;
       }catch(e){ permErr(e); }
@@ -2099,11 +2333,13 @@ function openAuthorsModal(){
   draw();
   $('#ovl').classList.add('on'); markModalOpen();
 }
-function closeModal(){
+function closeModal(next){
   S._authorsDraw=null; S._readersDraw=null;
   const was = $('#ovl').classList.contains('on');
   $('#ovl').classList.remove('on'); $('#modal').innerHTML='';
-  if(was && history.state && history.state.m){ history.back(); }
+  const inModal = was && history.state && history.state.m;
+  if(next){ if(inModal) location.replace(next); else location.hash=next; return; }   // 뒤로가기와 이동이 겹치지 않게
+  if(inModal) history.back();
 }
 function markModalOpen(){
   if(!(history.state && history.state.m)) history.pushState({m:1}, '');
@@ -2145,28 +2381,49 @@ function viewWrite(params){
   const sid = params.get('s')||'';
   const eid = params.get('e')||'';
   const v=$('#view');
-  if(!S.series.length && !sid){
-    v.innerHTML=`<div class="wr"><div class="empty"><b>먼저 작품을 만들어 주세요</b>
+  const wait = ()=>{ v.innerHTML='<div class="wr"><div class="empty" id="wWait">불러오는 중…</div></div>'; };
+  const cur = S.series.find(x=>x.id===sid);
+  if(!S.loaded || (sid && !cur)){ wait(); return; }      // 작품 목록이 오면 다시 그린다
+  if(cur && !canEditSeries(cur)){
+    v.innerHTML=`<div class="wr"><div class="empty"><b>이 작품에는 올릴 수 없습니다</b>${esc(whyBlocked(cur))}
+      <div style="margin-top:18px"><a class="btn btn-line btn-lg" href="#/series/${sid}">작품으로 돌아가기</a></div></div></div>`;
+    return;
+  }
+  if(eid && !S.eps[sid]){                                // 수정 화면으로 바로 들어온 경우
+    wait(); const h=location.hash;
+    Store.getEpisodes(sid).then(l=>{ S.eps[sid]=l; if(location.hash===h) viewWrite(params); });
+    return;
+  }
+  const ask = params.get('k')==='toon'? 'toon' : params.get('k')==='novel'? 'novel' : S.space;
+  const kind = cur? kindOf(cur) : (canKind(ask)? ask : myKinds()[0]);
+  const toon = kind==='toon';
+  setSpace(kind);
+  const mineList = S.series.filter(x=>kindOf(x)===kind && canEditSeries(x));
+  const kindSeg = (!eid && myKinds().length>1)? `<div class="space">${Object.keys(KIND).map(x=>
+    `<button data-go="#/write?k=${x}" class="${x===kind?'on':''}">${KIND[x]}</button>`).join('')}</div>` : '';
+  if(!mineList.length){
+    v.innerHTML=`<div class="wr">${kindSeg?`<div style="display:flex">${kindSeg}</div>`:''}<div class="empty"><b>먼저 ${KIND[kind]} 작품을 만들어 주세요</b>
       회차는 작품(시리즈) 아래에 쌓입니다.
       <div style="margin-top:18px"><button class="btn btn-pri btn-lg" id="newS">새 작품 만들기</button></div></div></div>`;
-    $('#newS').onclick=()=>openSeriesModal(null);
+    $('#newS').onclick=()=>openSeriesModal(null, kind);
     return;
   }
   const ep = eid? (S.eps[sid]||[]).find(e=>e.id===eid) : null;
-  const draft = !eid? LS.get(DRAFT,null) : null;
+  const DKEY = toon? DRAFT+'_toon' : DRAFT;
+  const draft = !eid? LS.get(DKEY,null) : null;
   v.innerHTML = `<div class="wr">
     <div class="wr-hd">
-      <button class="icobtn" data-go="${sid?'#/series/'+sid:'#/'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h1>${eid?'회차 수정':'새 회차 등록'}</h1>
+      <button class="icobtn" data-go="${sid?'#/series/'+sid:homeHash()}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>${eid?'회차 수정':'새 회차 등록'}</h1>${kindSeg}
       <div class="right">
         <select class="mini" id="wSeries" style="max-width:230px">
-          ${(S.series.filter(x=>canEditSeries(x)).length? S.series.filter(x=>canEditSeries(x)) : S.series)
+          ${mineList
             .map(s=>`<option value="${s.id}" ${s.id===sid?'selected':''}>${esc(s.title)}</option>`).join('')}
         </select>
         <button class="btn btn-line" id="wNewS">＋ 새 작품</button>
       </div>
     </div>
-    ${eid?'':`
+    ${(eid||toon)?'':`
     <div class="drop" id="drop">
       <b>텍스트 파일을 여기로 끌어다 놓으세요</b>
       .txt 파일 여러 개를 한 번에 올리면 파일 하나가 한 회차로 등록됩니다. (클릭해서 선택할 수도 있습니다)
@@ -2176,9 +2433,15 @@ function viewWrite(params){
     <input class="wr-tt" id="wTitle" placeholder="회차 제목 (예: 1화 첫 번째 소환)" value="${esc(ep? ep.title : (draft&&draft.title)||'')}">
     <div class="f2" style="margin-top:14px">
       <div class="f"><label>회차 번호</label><input class="inp" id="wNo" type="number" min="1" value="${ep? (ep.no||1) : ''}" placeholder="비우면 자동"></div>
-      <div class="f"><label>작가명</label><input class="inp" id="wAuthor" value="${esc(ep? (ep.author||'') : Me.name)}" placeholder="이름"></div>
+      <div class="f"><label>작가명</label><input class="inp" id="wAuthor" value="${esc(ep? (ep.author||'') : ((cur||mineList[0]).author||Me.name))}" placeholder="이름"></div>
     </div>
-    <textarea class="wr-body" id="wBody" placeholder="본문을 쓰거나 붙여 넣으세요.">${esc(ep? ep.body : (draft&&draft.body)||'')}</textarea>
+    ${toon? `<div class="drop" id="cutDrop" style="margin-top:4px">
+      <b>웹툰 그림을 여기로 끌어다 놓으세요</b>
+      여러 장을 한 번에 올리면 파일 이름 순서대로 이어 붙습니다. 세로로 긴 그림도 그대로 올리면 됩니다. (클릭해서 선택할 수도 있습니다)
+      <input type="file" id="cutFile" accept="image/*" multiple hidden>
+    </div>
+    <div class="cuts" id="cuts"></div>`:''}
+    <textarea class="wr-body" id="wBody" ${toon?'hidden':''} placeholder="본문을 쓰거나 붙여 넣으세요.">${esc(ep? ep.body : (draft&&draft.body)||'')}</textarea>
     <div class="f" style="margin-top:8px">
       <label>작가의 말 <span class="opt">(선택 · 댓글 바로 위에 고정으로 붙습니다)</span></label>
       <textarea class="inp" id="wNote" rows="3" maxlength="500"
@@ -2188,22 +2451,24 @@ function viewWrite(params){
   <div class="wr-foot"><div class="in">
     <span class="wr-count" id="wCount"></span>
     ${eid?`<button class="btn btn-danger" id="wDel">삭제</button>`:''}
-    <button class="btn btn-line" data-go="${sid?'#/series/'+sid:'#/'}">취소</button>
+    <button class="btn btn-line" data-go="${sid?'#/series/'+sid:homeHash()}" id="wCancel">취소</button>
     <button class="btn btn-pri" id="wSave">${eid?'수정 저장':'등록'}</button>
   </div></div>`;
 
   const body=$('#wBody'), title=$('#wTitle');
   const count=()=>{ $('#wCount').textContent = `${nf(body.value.length)}자 · 공백 제외 ${nf(body.value.replace(/\s/g,'').length)}자`; };
-  count();
-  const keep=()=>{ if(!eid) LS.set(DRAFT,{title:title.value, body:body.value, note:($('#wNote')?$('#wNote').value:''), sid:$('#wSeries').value}); };
+  if(!toon) count();
+  const keep=()=>{ if(!eid) LS.set(DKEY,{title:title.value, body:body.value, note:($('#wNote')?$('#wNote').value:''), sid:$('#wSeries').value}); };
   body.oninput=()=>{ count(); keep(); };
   title.oninput=keep;
   if($('#wNote')) $('#wNote').oninput=keep;
   $('#wSeries').onchange=()=>{ const ns=$('#wSeries').value; location.hash = '#/write?s='+ns; };
-  $('#wNewS').onclick=()=>openSeriesModal(null);
+  $('#wNewS').onclick=()=>openSeriesModal(null, kind);
+  if(toon) setupCuts(sid, ep);
+  $('#wCancel').addEventListener('click', ()=>{ if(toon) S.cuts=null; });
   if(sid && !S.eps[sid]) Store.getEpisodes(sid).then(e=>{ S.eps[sid]=e; });
 
-  if(!eid){
+  if(!eid && !toon){
     const drop=$('#drop'), file=$('#wFile');
     drop.onclick=()=>file.click();
     drop.ondragover=e=>{ e.preventDefault(); drop.classList.add('over'); };
@@ -2216,13 +2481,17 @@ function viewWrite(params){
     if(!sidNow){ toast('작품을 선택해 주세요'); return; }
     const target = S.series.find(x=>x.id===sidNow);
     if(target && !canEditSeries(target)){ toast(whyBlocked(target)); return; }
-    if(!body.value.trim()){ toast('본문이 비어 있습니다'); return; }
+    if(!toon && !body.value.trim()){ toast('본문이 비어 있습니다'); return; }
+    if(toon && S.cuts.busy){ toast('그림을 준비하는 중입니다. 잠시만 기다려 주세요'); return; }
+    if(toon && !S.cuts.items.length){ toast('웹툰 그림을 올려 주세요'); return; }
     const eps = S.eps[sidNow] || await Store.getEpisodes(sidNow);
     const maxNo = eps.reduce((m,e)=>Math.max(m, e.no||0), 0);
     const author = $('#wAuthor').value.trim()||Me.name||'익명';
     if(!Me.name){ Me.name=author; renderWho(); }
-    await Store.saveEpisode(sidNow, {
-      id: eid||undefined,
+    const btn=$('#wSave'), label=btn.textContent;
+    btn.disabled=true;
+    const meta = {
+      id: eid||(toon? uid() : undefined),
       no: +$('#wNo').value || (ep? ep.no : maxNo+1),
       title: title.value.trim()|| `${maxNo+1}화`,
       body: body.value,
@@ -2230,14 +2499,147 @@ function viewWrite(params){
       author, authorEmail: (ep && ep.authorEmail) || (S.user? S.user.email : ''),
       createdAt: ep? ep.createdAt : undefined,
       views: ep? (ep.views||0) : 0
-    });
-    if(!eid) localStorage.removeItem(DRAFT);
+    };
+    try{
+      if(toon) await saveToon(sidNow, meta, ep, t=>{ btn.textContent=t; });
+      else await Store.saveEpisode(sidNow, meta);
+    }catch(e){ btn.disabled=false; btn.textContent=label; if(toon) permErr(e); return; }
+    if(!eid) localStorage.removeItem(DKEY);
     toast(eid?'수정했습니다':'회차를 등록했습니다');
     location.hash='#/series/'+sidNow;
   };
   const del=$('#wDel');
   if(del) del.onclick=async ()=>{ await delEp(sid,eid); location.hash='#/series/'+sid; };
 }
+
+/* ── 웹툰 그림 다루기 ──
+   그림 하나(item)는 폭 800px로 맞추고, 길면 1500px 안팎으로 나눈 조각(slices)으로 저장한다 */
+const CUT_W=800, CUT_H=1500, CUT_MAX=900000;
+function loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error('img')); im.src=src; }); }
+function miniOf(im){
+  const w=im.naturalWidth, h=im.naturalHeight, ch=Math.min(h, w*.75), cw=ch/.75;
+  const cy=Math.min(Math.max(0,h/2-ch/2), w*.6);
+  const c=document.createElement('canvas'); c.width=320; c.height=240;
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,320,240); x.imageSmoothingQuality='high';
+  x.drawImage(im, (w-cw)/2, cy, cw, ch, 0, 0, 320, 240);
+  return c.toDataURL('image/jpeg', .78);
+}
+async function sliceFile(f){
+  const url=URL.createObjectURL(f);
+  try{
+    const im=await loadImg(url);
+    const W=Math.min(CUT_W, im.naturalWidth), H=Math.max(1,Math.round(im.naturalHeight*W/im.naturalWidth));
+    const n=Math.ceil(H/CUT_H), slices=[];
+    for(let i=0;i<n;i++){
+      const y0=Math.round(i*H/n), y1=Math.round((i+1)*H/n);
+      const c=document.createElement('canvas'); c.width=W; c.height=y1-y0;
+      const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,c.height); x.imageSmoothingQuality='high';
+      x.drawImage(im, 0, -y0, W, H);
+      let q=.88, data=c.toDataURL('image/jpeg', q);
+      while(data.length>CUT_MAX && q>.35){ q-=.12; data=c.toDataURL('image/jpeg', q); }
+      slices.push({data, w:W, h:c.height});
+    }
+    return {key:uid(), name:f.name, mini:miniOf(im), slices};
+  } finally { URL.revokeObjectURL(url); }
+}
+function setupCuts(sid, ep){
+  const key = ep? ep.id : 'new';
+  if(!S.cuts || S.cuts.key!==key){
+    const st = S.cuts = {key, items:[], rep:null, busy:0};
+    if(ep && ep.pages){
+      const by={};
+      ep.pages.forEach(p=>{ const g=p.g==null? p.id : p.g;
+        if(!by[g]){ by[g]={key:uid(), name:p.n||'', mini:'', slices:[]}; st.items.push(by[g]); }
+        by[g].slices.push({id:p.id, w:p.w, h:p.h});
+      });
+      const r=st.items[ep.rep||0]; if(r) st.rep=r.key;
+      st.items.forEach(it=> Store.getPage(sid, it.slices[0].id).then(loadImg).then(im=>{ it.mini=miniOf(im); if(S.cuts===st) drawCuts(); }).catch(()=>{}));
+    }
+  }
+  const drop=$('#cutDrop'), file=$('#cutFile');
+  drop.onclick=()=>file.click();
+  drop.ondragover=e=>{ e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{ e.preventDefault(); drop.classList.remove('over'); addCuts(e.dataTransfer.files); };
+  file.onchange=()=>{ addCuts(file.files); file.value=''; };
+  drawCuts();
+}
+async function addCuts(files){
+  const st=S.cuts;
+  const arr=Array.from(files).filter(f=>/^image\//.test(f.type));
+  if(!arr.length){ toast('그림 파일(JPG·PNG·WebP)만 올릴 수 있습니다'); return; }
+  arr.sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));
+  st.busy+=arr.length; const bad=[];
+  for(const f of arr){
+    drawCuts();
+    try{ st.items.push(await sliceFile(f)); }catch(e){ bad.push(f.name); }
+    st.busy--;
+  }
+  drawCuts();
+  if(bad.length) toast('읽지 못한 그림이 있습니다: '+bad.join(', '));
+}
+function drawCuts(){
+  const box=$('#cuts'), st=S.cuts; if(!box || !st) return;
+  const rep = st.items.find(x=>x.key===st.rep) || st.items[0];
+  box.innerHTML = st.items.map((it,i)=>`
+    <div class="cut" draggable="true" data-i="${i}">
+      <div class="cut-im">${it.mini?`<img src="${it.mini}" alt="">`:''}<i>${i+1}</i></div>
+      <div class="cut-nm" title="${esc(it.name)}">${esc(it.name||(i+1)+'번째 그림')}</div>
+      <div class="cut-ac">
+        <button class="rep ${it===rep?'on':''}" data-a="rep" title="회차 목록에 보일 그림">대표</button>
+        <button data-a="l" title="앞으로" ${i?'':'disabled'}>‹</button>
+        <button data-a="r" title="뒤로" ${i<st.items.length-1?'':'disabled'}>›</button>
+        <button data-a="x" title="빼기">✕</button>
+      </div>
+    </div>`).join('');
+  const mb=st.items.reduce((a,it)=>a+it.slices.reduce((b,s)=>b+((s.data||'').length),0),0)/1048576;
+  const wc=$('#wCount');
+  if(wc) wc.textContent = `${st.items.length}컷` + (mb? ` · 새로 올릴 용량 ${mb.toFixed(1)}MB`:'') + (st.busy? ` · 그림 준비 중 (${st.busy}장 남음)`:'');
+  const move=(a,b)=>{ const [m]=st.items.splice(a,1); st.items.splice(b,0,m); drawCuts(); };
+  $$('#cuts .cut').forEach(el=>{
+    const i=+el.dataset.i;
+    el.onclick=e=>{ const b=e.target.closest('[data-a]'); if(!b) return;
+      const a=b.dataset.a;
+      if(a==='rep'){ st.rep=st.items[i].key; drawCuts(); }
+      if(a==='x'){ st.items.splice(i,1); drawCuts(); }
+      if(a==='l') move(i,i-1);
+      if(a==='r') move(i,i+1);
+    };
+    el.ondragstart=e=>{ st.from=i; el.classList.add('drag'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',String(i)); };
+    el.ondragend=()=>{ st.from=null; el.classList.remove('drag'); };
+    el.ondragover=e=>{ if(st.from==null) return; e.preventDefault(); el.classList.add('over'); };
+    el.ondragleave=()=>el.classList.remove('over');
+    el.ondrop=e=>{ if(st.from==null) return; e.preventDefault(); const f=st.from; st.from=null; move(f,i); };
+  });
+}
+/* 그림을 먼저 다 올리고 → 회차를 저장하고 → 빠진 그림을 지운다. 중간에 실패하면 이미 올린 새 그림을 치운다 */
+async function saveToon(sid, meta, ep, say){
+  const st=S.cuts, items=st.items.slice();
+  const rest=[]; items.forEach(it=>it.slices.forEach(s=>{ if(!s.id) rest.push(s); }));
+  const total=rest.length, up=[]; let done=0;
+  say(total? `올리는 중 0/${total}` : '저장 중…');
+  const work=async ()=>{ while(rest.length){ const s=rest.shift(); const id=await Store.putPage(sid, meta.id, s); up.push([s,id]); done++; say(`올리는 중 ${done}/${total}`); } };
+  try{
+    const r=await Promise.allSettled([work(),work(),work()]);
+    const f=r.find(x=>x.status==='rejected'); if(f) throw f.reason;
+    const ids=new Map(up), pages=[];
+    items.forEach((it,g)=>it.slices.forEach(s=>pages.push({id:s.id||ids.get(s), w:s.w, h:s.h, g, n:(it.name||'').slice(0,60)})));
+    const rep=Math.max(0, items.findIndex(x=>x.key===st.rep));
+    await Store.saveEpisode(sid, Object.assign(meta, {body:'', kind:'toon', pages, cuts:items.length, rep, thumb:items[rep].mini||(ep&&ep.thumb)||''}));
+    S.cuts=null;
+    const keep=new Set(pages.map(p=>p.id));
+    Store.delPages(sid, ((ep&&ep.pages)||[]).map(p=>p.id).filter(i=>!keep.has(i))).catch(e=>console.error(e));
+  }catch(e){
+    // 회차가 이미 저장됐다면 그림을 지우지 않는다
+    const l=await Store.getEpisodes(sid).catch(()=>null);
+    const saved=l && l.find(x=>x.id===meta.id), used=new Set(((saved&&saved.pages)||[]).map(p=>p.id));
+    if(l) Store.delPages(sid, up.map(x=>x[1]).filter(i=>!used.has(i))).catch(()=>{});
+    throw e;
+  }
+}
+window.addEventListener('beforeunload', e=>{
+  if(S.cuts && S.cuts.items.some(it=>it.slices.some(s=>s.data))){ e.preventDefault(); e.returnValue=''; }
+});
 
 /* txt 파일 파싱 */
 function parseTxt(name, text){
@@ -2310,11 +2712,18 @@ function renderBatch(){
    11. 헤더·테마·라우팅
    ══════════════════════════════════════════════════ */
 function renderGnb(){
-  $('#gnb').innerHTML = `<div class="gnb-scroll">`
-    + ['전체'].concat(S.cats).map(c=>`<button data-gcat="${esc(c)}" class="${S.cat===c?'on':''}">${esc(c)}</button>`).join('')
+  $('#gnb').innerHTML = `<div class="space">${Object.keys(KIND).map(k=>`<button data-go="${homeHash(k)}" class="${S.space===k?'on':''}">${KIND[k]}</button>`).join('')}</div>`
+    + `<div class="gnb-scroll">`
+    + ['전체'].concat(catsOf(S.space)).map(c=>`<button data-gcat="${esc(c)}" class="${S.cat===c?'on':''}">${esc(c)}</button>`).join('')
     + `</div>` + (isAdmin()? `<button class="gear" id="gnbEdit" title="메뉴·사이트 이름 편집">메뉴 편집</button>`:'');
-  $$('#gnb button[data-gcat]').forEach(b=> b.onclick=()=>{ S.cat=b.dataset.gcat; renderGnb(); if(location.hash==='#/'||location.hash===''){ viewHome(); } else location.hash='#/'; });
+  $$('#gnb button[data-gcat]').forEach(b=> b.onclick=()=>{ S.cat=b.dataset.gcat; renderGnb(); if(isHome()) viewHome(); else location.hash=homeHash(); });
   if($('#gnbEdit')) $('#gnbEdit').onclick = openConfigModal;
+}
+function renderWriteBtn(){
+  const k = canKind(S.space)? S.space : (myKinds()[0]||'novel');
+  const t = k==='toon'? '웹툰 올리기' : '글쓰기';
+  const a=$('.hdr-act .btn-pri'), f=$('.fab');
+  a.textContent=t; f.textContent='＋ '+t; a.href=f.href='#/write?k='+k;
 }
 function renderWho(){
   if(Store.mode==='cloud' && !S.user){
@@ -2358,7 +2767,7 @@ function route(){
   window.scrollTo(0,0);
   if(seg[0]==='series' && seg[1]) return viewSeries(seg[1]);
   if(seg[0]==='write') return viewWrite(params);
-  S.cat = S.cat||'전체';
+  setSpace(seg[0]==='toon'? 'toon' : 'novel');
   viewHome();
 }
 
@@ -2373,7 +2782,7 @@ document.addEventListener('click', e=>{
   const go = e.target.closest('[data-go]');
   if(go){ location.hash = go.dataset.go; return; }
   const hd = e.target.closest('[data-hero]');
-  if(hd){ S.hero=+hd.dataset.hero; const list=S.series.slice().sort((a,b)=>(b.lastEpAt||b.updatedAt||0)-(a.lastEpAt||a.updatedAt||0)).slice(0,5); $('.hero').outerHTML=heroHTML(list); return; }
+  if(hd){ S.hero=+hd.dataset.hero; $('.hero').outerHTML=heroHTML(heroList()); return; }
   const fr = e.target.closest('[data-first]');
   if(fr){
     const sid=fr.dataset.first;
@@ -2388,7 +2797,7 @@ document.addEventListener('click', e=>{
   if(e.target.closest('[data-close]')) closeModal();
   if(e.target.id==='ovl') closeModal();
 });
-$('#q').oninput = e=>{ S.q=e.target.value.trim(); if(location.hash==='#/'||location.hash==='') viewHome(); else location.hash='#/'; };
+$('#q').oninput = e=>{ S.q=e.target.value.trim(); if(isHome()) viewHome(); else location.hash=homeHash(); };
 $('#whoBtn').onclick = ()=>{
   if(Store.mode==='cloud' && !S.user){ openLoginModal(); return; }
   openAccountModal();
@@ -2408,7 +2817,7 @@ $('#themeBtn').onclick = ()=>{
 };
 $('#rdBack').onclick = closeReader;
 $('#rdSetBtn').onclick = ()=> $('#rdSet').classList.toggle('on');
-$('#rdEditBtn').onclick = ()=>{ if(S.reader){ const {sid,eid}=S.reader; closeReader(); location.hash=`#/write?s=${sid}&e=${eid}`; } };
+$('#rdEditBtn').onclick = ()=>{ if(S.reader){ const {sid,eid}=S.reader; location.hash=`#/write?s=${sid}&e=${eid}`; } };
 $('#fsRange').oninput = e=>{ const c=RD.get(); c.fs=+e.target.value; RD.set(c); };
 $('#lhRange').oninput = e=>{ const c=RD.get(); c.lh=+e.target.value; RD.set(c); };
 $$('#fontSeg button').forEach(b=> b.onclick=()=>{ const c=RD.get(); c.font=b.dataset.v; RD.set(c); });
@@ -2550,14 +2959,18 @@ function boot(){
   Store.watchConfig(cfg=>{
     if(cfg){
       if(Array.isArray(cfg.cats) && cfg.cats.length) S.cats = cfg.cats;
+      if(Array.isArray(cfg.toonCats) && cfg.toonCats.length) S.toonCats = cfg.toonCats;
       if(cfg.siteName) S.siteName = cfg.siteName;
     }
     applyConfig();
+    if(isHome()) viewHome();
   });
   Store.onSeries(list=>{
-    S.series = list;
+    S.series = list; S.loaded = true;
     const h=location.hash||'#/';
-    if(h==='#/'||h==='') viewHome();
+    syncEditBtn();
+    if(isHome()) viewHome();
+    else if($('#wWait')) route();
     else if(h.indexOf('#/series/')===0){ const id=h.slice(9).split('?')[0]; if(!$('#epList')) viewSeries(id); }
   });
   applyPerm();
